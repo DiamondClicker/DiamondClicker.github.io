@@ -139,6 +139,33 @@ main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .wait .panel{visibility:hidden}
 @media (max-width:520px){.gonly svg{width:28px;height:28px}.abtn{font-size:.9rem;padding:9px 16px 9px 12px}.user span{display:none}.user{padding:5px}.outbtn{width:44px;height:44px}}
+
+
+/* ===== settings ===== */
+.win.sm{height:min(64vh,340px)}
+.tgl{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;font:inherit;font-weight:bold;font-size:1.05rem;letter-spacing:1px;color:var(--ink);cursor:pointer;padding:12px 26px;border-radius:16px;border:3px solid #072b12;background:linear-gradient(#145a2a,#07260f);box-shadow:0 5px 0 #051c0b,0 10px 18px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent}
+.tgl:active{transform:translateY(3px);box-shadow:0 2px 0 #051c0b}
+.sp{flex:1;min-height:0;overflow-y:auto;flex-direction:column;align-items:center;gap:18px;padding:22px 10px}
+
+/* ===== phone support ===== */
+html{overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+main{overflow:hidden}
+@media (max-width:520px) and (orientation:portrait){
+  .side{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:none}
+  .spawn{gap:6px;padding:4px 14px 4px 4px;border-radius:16px}
+  .spawn .icon{width:38px;height:38px}.spawn .tree{width:36px;height:36px}.spawn b{font-size:1rem}
+  main{padding-bottom:96px}
+  .stage{width:min(76vw,300px)}
+  .got{top:calc(70px + env(safe-area-inset-top,0px));transform:translate(-50%,-500%)}
+  .got.show{transform:translate(-50%,0)}
+}
+@media (orientation:landscape) and (max-height:480px){
+  main{gap:14px}
+  .stage{width:min(46vh,260px)}
+  .win .title{height:44px;font-size:1.3rem}
+}
+.phone .art:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -175,6 +202,7 @@ main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
 </div>
 <div class="side">
   <button class="sbtn" id="artifactsBtn" type="button"><svg viewBox="0 0 64 64"><defs><linearGradient id="cmB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#b9792a"/></linearGradient><radialGradient id="cmF2" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#fff8dc"/><stop offset="1" stop-color="#e2c486"/></radialGradient></defs><rect x="27" y="2" width="10" height="9" rx="3" fill="#b9792a" stroke="#3b230d" stroke-width="2.5"/><circle cx="32" cy="37" r="25" fill="url(#cmB2)" stroke="#3b230d" stroke-width="3"/><circle cx="32" cy="37" r="19" fill="url(#cmF2)" stroke="#3b230d" stroke-width="2.5"/><path d="M32 20v4M32 50v4M15 37h4M45 37h4" stroke="#3b230d" stroke-width="2.5" stroke-linecap="round"/><polygon points="32,21 38,37 26,37" fill="#e23b3b" stroke="#3b230d" stroke-width="2" stroke-linejoin="round"/><polygon points="32,53 38,37 26,37" fill="#8a949c" stroke="#3b230d" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="37" r="3.2" fill="#ffe08a" stroke="#3b230d" stroke-width="2"/><path d="M13 30Q17 18 29 14" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/></svg><span>Artifacts</span></button>
+  <button class="sbtn" id="settingsBtn" type="button"><svg viewBox="0 0 64 64"><defs><linearGradient id="gsG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e9ee"/><stop offset="1" stop-color="#8795a1"/></linearGradient></defs><path d="M52.1 25.8 L59.1 27.3 L59.1 36.7 L52.1 38.2 L50.6 41.8 L54.5 47.9 L47.9 54.5 L41.8 50.6 L38.2 52.1 L36.7 59.1 L27.3 59.1 L25.8 52.1 L22.2 50.6 L16.1 54.5 L9.5 47.9 L13.4 41.8 L11.9 38.2 L4.9 36.7 L4.9 27.3 L11.9 25.8 L13.4 22.2 L9.5 16.1 L16.1 9.5 L22.2 13.4 L25.8 11.9 L27.3 4.9 L36.7 4.9 L38.2 11.9 L41.8 13.4 L47.9 9.5 L54.5 16.1 L50.6 22.2Z M32 22.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 1 0 0-19z" fill="url(#gsG)" fill-rule="evenodd" stroke="#2b333a" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="14.500" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path d="M14 24Q18 15 27 12" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></svg><span>Settings</span></button>
 </div>
 <script>
 (function(){
@@ -184,7 +212,7 @@ main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
   try{var s=localStorage.getItem('diamondClicker');if(s!==null&&!isNaN(+s))count=+s;}catch(e){}
   function render(){el.textContent=count.toLocaleString('en-US');el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');if(window.onDiamonds)window.onDiamonds(count);}
   function save(urgent){if(window.persist)window.persist(urgent);else{try{localStorage.setItem('diamondClicker',String(count));}catch(e){}}}
-  function add(cls,x,y,css){var d=document.createElement('div');d.className=cls;d.style.left=x+'px';d.style.top=y+'px';if(css)d.style.cssText+=css;document.body.appendChild(d);setTimeout(function(){d.remove();},900);return d;}
+  function add(cls,x,y,css){if(cls==='float'&&window.settings&&!window.settings.get().popups)return document.createElement('div');var d=document.createElement('div');d.className=cls;d.style.left=x+'px';d.style.top=y+'px';if(css)d.style.cssText+=css;document.body.appendChild(d);setTimeout(function(){d.remove();},900);return d;}
   function click(x,y){
     var n=window.clickMult?window.clickMult():1;count+=n;render();
     var f=add('float',x-14+(Math.random()*30-15),y-20);f.textContent='+'+n;
@@ -214,6 +242,7 @@ main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
     if(!document.hidden){
       var r=gem.getBoundingClientRect();
       gem.classList.add('pop');setTimeout(function(){gem.classList.remove('pop');},90);
+      if(window.SFX)SFX.auto();
       var f=add('float',r.left+r.width/2-14+(Math.random()*30-15),r.top+r.height/3-20);f.textContent='+'+(n*m);
     }
   }
@@ -252,6 +281,15 @@ main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
     <div class="buy">
       <button class="roll" id="rollBtn" type="button"></button>
     </div>
+  </div>
+</div>
+<div class="win sm" id="settingsWin" role="dialog" aria-label="Settings">
+  <button class="close" id="settingsClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg></button>
+  <div class="title">Settings</div>
+  <div class="body">
+    <div class="tabs" id="setTabs"><button class="tab on" type="button" data-p="audio" aria-label="Audio"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#15181b" stroke="#15181b" stroke-width="5.400" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2.500V15" fill="none"/><ellipse cx="6.500" cy="17.500" rx="3.600" ry="3" stroke-width="3.400"/><ellipse cx="17.500" cy="15.500" rx="3.600" ry="3" stroke-width="3.400"/></g><g fill="#4a5058"><path d="M9 17V5l11-2.500V15" fill="none" stroke="#4a5058" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.500" cy="17.500" rx="3.600" ry="3"/><ellipse cx="17.500" cy="15.500" rx="3.600" ry="3"/></g></svg><div class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5L10 17.5L19 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></button><button class="tab" type="button" data-p="popups" aria-label="Popups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.500h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="#fff" stroke="#8d98a1" stroke-width="2" stroke-linejoin="round"/></svg><div class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5L10 17.5L19 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></button></div>
+    <div class="sp" data-p="audio" style="display:flex"><button class="tgl" id="set_music" type="button"><span>Music:</span><span class="ai yes"></span></button><button class="tgl" id="set_sfx" type="button"><span>Sound Effects:</span><span class="ai yes"></span></button></div>
+    <div class="sp" data-p="popups" style="display:none"><button class="tgl" id="set_popups" type="button"><span>Popups:</span><span class="ai yes"></span></button></div>
   </div>
 </div>
 <script>
@@ -306,6 +344,7 @@ main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
     moveTip(e);
     if(!tip.classList.contains('show')){cx=tx;cy=ty;rot=0;}
     tip.classList.add('show');
+    if(e.pointerType==='touch'){clearTimeout(window._tipT);window._tipT=setTimeout(hideTip,2200);}
     if(!run){run=true;requestAnimationFrame(tick);}
   }
   function hideTip(){tip.classList.remove('show');}
@@ -326,10 +365,11 @@ main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
     d.innerHTML=a.svg+'<div class="chk">'+CHK+'</div>';
     d.addEventListener('pointerenter',function(e){showTip(a,e);});
     d.addEventListener('pointermove',moveTip);
-    d.addEventListener('pointerleave',hideTip);
+    d.addEventListener('pointerleave',function(e){if(e.pointerType==='touch')return;hideTip();});
     d.addEventListener('click',function(){
       if(!owned[a.name])return;
       equipped=(equipped===a.name)?null:a.name;
+      if(window.SFX)SFX.equip();
       saveArt();refresh();
     });
     grid.appendChild(d);cells.push({el:d,a:a});
@@ -347,6 +387,7 @@ main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
     gi.innerHTML=uniq(a.svg,'G')+'<div class="gx"><span class="gn">'+a.name+'</span><span class="gr" style="color:'+RC[a.rar].c+'">'+a.rar+'</span></div>';
     gi.classList.remove('bump');void gi.offsetWidth;gi.classList.add('bump');
     got.classList.add('show');
+    if(window.SFX)SFX.got(a.rar);
     clearTimeout(gtm);
     gtm=setTimeout(function(){got.classList.remove('show');},2500);
   }
@@ -364,7 +405,7 @@ main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
   function updRoll(){roll.classList.toggle('off',!(window.diamonds&&window.diamonds.get()>=COST));}
   window.onDiamonds=updRoll;
   roll.addEventListener('click',function(){
-    if(!window.diamonds||!window.diamonds.spend(COST))return;
+    if(!window.diamonds||!window.diamonds.spend(COST)){if(window.SFX)SFX.deny();return;}
     var a=pick();
     owned[a.name]=true;saveArt();refresh();showGot(a);
   });
@@ -375,6 +416,159 @@ main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
   window.artState={get:function(){return {owned:owned,equipped:equipped};},set:function(o,e){owned=o||{};equipped=e||null;if(equipped&&!owned[equipped])equipped=null;refresh();}};
   refresh();updRoll();
 })();
+</script>
+<script>
+// ===== Sound: all synthesized with Web Audio (no audio files needed) =====
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){window.SFX=null;return;}
+  var ctx=null,master,musicG,sfxG,verb,timer=0,nextT=0,step=0,bar=0,started=false,musicOn=true,sfxOn=true;
+  var BPM=72,STEP=60/BPM/2;
+  var CH=[[48,55,60,64,67],[45,52,57,60,64],[41,53,57,60,65],[43,50,55,59,62]];   // C  Am  F  G
+  var PENT=[72,74,76,79,81,84];
+  function hz(m){return 440*Math.pow(2,(m-69)/12);}
+  function init(){
+    if(ctx)return true;
+    try{ctx=new AC();}catch(e){return false;}
+    var comp=ctx.createDynamicsCompressor();master=ctx.createGain();master.gain.value=.9;master.connect(comp);comp.connect(ctx.destination);
+    musicG=ctx.createGain();musicG.gain.value=musicOn?.2:0;musicG.connect(master);
+    sfxG=ctx.createGain();sfxG.gain.value=.5;sfxG.connect(master);
+    var len=Math.floor(ctx.sampleRate*2.4),buf=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(var c=0;c<2;c++){var d=buf.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8);}
+    verb=ctx.createConvolver();verb.buffer=buf;var vg=ctx.createGain();vg.gain.value=.7;verb.connect(vg);vg.connect(musicG);
+    return true;
+  }
+  function tone(f,t,d,type,v,dest,a,f2){
+    var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+    if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(a||.008));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(dest||sfxG);o.start(t);o.stop(t+d+.05);
+  }
+  function mtone(m,t,d,type,v,a,wet){
+    var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz(m);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(musicG);if(wet){var s=ctx.createGain();s.gain.value=wet;g.connect(s);s.connect(verb);}
+    o.start(t);o.stop(t+d+.05);
+  }
+  // ---------- music: soft generative piano/pad loop ----------
+  function sched(){
+    if(!ctx||ctx.state!=='running'||!musicOn)return;
+    if(nextT<ctx.currentTime)nextT=ctx.currentTime+.1;
+    while(nextT<ctx.currentTime+.6){
+      var ch=CH[bar%4],t=nextT,s=step%8;
+      if(s===0){
+        mtone(ch[0],t,STEP*7,'triangle',.5,.04,.15);
+        for(var i=1;i<4;i++)mtone(ch[i]+(i>1?0:0),t,STEP*8,'sine',.16,.9,.5);
+      }
+      if(s%2===0&&Math.random()<.62){
+        var m=ch[1+Math.floor(Math.random()*4)]+12;
+        mtone(m,t,STEP*5,'triangle',.2,.01,.8);
+      }
+      if((s===3||s===6)&&Math.random()<.22){
+        mtone(PENT[Math.floor(Math.random()*PENT.length)],t,STEP*6,'sine',.2,.01,1);
+      }
+      nextT+=STEP;step++;if(step%8===0)bar++;
+    }
+  }
+  function startMusic(){
+    if(started||!ctx)return;started=true;nextT=ctx.currentTime+.3;
+    timer=setInterval(sched,120);
+  }
+  function unlock(){
+    if(!init())return;
+    if(ctx.state==='suspended'&&!document.hidden)ctx.resume();
+    startMusic();
+  }
+  ['pointerdown','keydown','touchend'].forEach(function(ev){document.addEventListener(ev,unlock,true);});
+  document.addEventListener('visibilitychange',function(){
+    if(!ctx||!started)return;
+    if(document.hidden)ctx.suspend();else ctx.resume();
+  });
+  function ok(){return sfxOn&&ctx&&ctx.state==='running';}
+  // ---------- effects ----------
+  var P=[784,880,988,1175,1319,1568];
+  var S={
+    click:function(){if(!ok())return;var t=ctx.currentTime;
+      // crisp gem "tap": noise chip + short thump + tiny glassy tick
+      var n=ctx.createBufferSource(),len=Math.floor(ctx.sampleRate*.06),b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);
+      for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+      n.buffer=b;var f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=2600+Math.random()*900;f.Q.value=1.2;
+      var g=ctx.createGain();g.gain.value=.9;n.connect(f);f.connect(g);g.connect(sfxG);n.start(t);
+      tone(260+Math.random()*40,t,.12,'sine',.7,null,.003,90);
+      tone(1900+Math.random()*300,t,.05,'triangle',.18,null,.002);},
+    auto:function(){if(!ok())return;var t=ctx.currentTime,f=P[Math.floor(Math.random()*4)];tone(f,t,.18,'sine',.16);},
+    ui:function(){if(!ok())return;var t=ctx.currentTime;tone(420,t,.07,'square',.09,null,.005,640);},
+    open:function(){if(!ok())return;var t=ctx.currentTime;tone(440,t,.12,'triangle',.3);tone(660,t+.07,.18,'triangle',.3);},
+    close:function(){if(!ok())return;var t=ctx.currentTime;tone(620,t,.1,'triangle',.28);tone(400,t+.07,.16,'triangle',.28);},
+    on:function(){if(!ok())return;var t=ctx.currentTime;tone(587,t,.1,'square',.1);tone(880,t+.08,.16,'square',.1);},
+    off:function(){if(!ok())return;var t=ctx.currentTime;tone(494,t,.1,'square',.1);tone(330,t+.08,.18,'square',.1);},
+    deny:function(){if(!ok())return;var t=ctx.currentTime;tone(190,t,.2,'sawtooth',.14,null,.01,120);tone(150,t+.1,.2,'sawtooth',.12,null,.01,90);},
+    equip:function(){if(!ok())return;var t=ctx.currentTime;tone(700,t,.08,'square',.1);tone(1050,t+.06,.14,'square',.1);},
+    login:function(){if(!ok())return;var t=ctx.currentTime;[523,659,784].forEach(function(f,i){tone(f,t+i*.09,.3,'triangle',.3);});},
+    logout:function(){if(!ok())return;var t=ctx.currentTime;[784,659,523].forEach(function(f,i){tone(f,t+i*.09,.3,'triangle',.28);});},
+    got:function(rar){if(!ok())return;
+      var n={Common:1,Rare:2,Epic:3,Legendary:4,Mythic:5}[rar]||1,t=ctx.currentTime+.02;
+      var sc=[523,659,784,1047,1319,1568,2093];
+      for(var i=0;i<n+2;i++)tone(sc[i],t+i*.085,.35,'triangle',.3);
+      tone(sc[0]/2,t,.6,'sine',.4);
+      if(n>=3){var e=t+(n+2)*.085;[sc[2],sc[3],sc[4]].forEach(function(f){tone(f,e,.9,'sine',.22);});}
+      if(n>=5){for(var k=0;k<10;k++)tone(2000+Math.random()*2500,t+.5+k*.07,.25,'sine',.12);}
+    }
+  };
+  S.ui=S.open;S.auto=S.open;S.deny=function(){};S.equip=S.ui;   // every button / click uses the same sound
+  S.setMusic=function(v){musicOn=!!v;if(musicG)musicG.gain.setTargetAtTime(musicOn?.2:0,ctx.currentTime,.08);};
+  S.setSfx=function(v){sfxOn=!!v;};
+  window.SFX=S;
+  // ---------- hooks ----------
+  var gem=document.getElementById('gem');
+  if(gem)gem.addEventListener('pointerdown',function(){S.ui();});
+  var auto=document.getElementById('auto');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');if(!b)return;
+    if(b.id==='gem')return;   // the diamond plays the same sound on pointerdown
+    S.ui();
+  });
+})();
+</script>
+<script>
+// ===== Settings (Audio: Music / Sound Effects, Popups) =====
+(function(){
+  var KEY='diamondSettings',DEF={music:true,sfx:true,popups:true},cur={music:true,sfx:true,popups:true};
+  var CK='<svg viewBox="0 0 24 24"><path d="M5 12.5L10 17.5L19 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      XX='<svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+  var win=document.getElementById('settingsWin'),art=document.getElementById('artifactsWin');
+  function paint(){
+    ['music','sfx','popups'].forEach(function(k){
+      var b=document.getElementById('set_'+k);if(!b)return;
+      var i=b.querySelector('.ai');i.className='ai '+(cur[k]?'yes':'no');i.innerHTML=cur[k]?CK:XX;
+    });
+  }
+  function pushAudio(){if(window.SFX){SFX.setMusic(cur.music);SFX.setSfx(cur.sfx);}}
+  window.settings={
+    get:function(){return cur;},
+    apply:function(o){cur=Object.assign({},DEF,o||{});paint();pushAudio();},
+    set:function(k,v){cur[k]=v;paint();pushAudio();if(window.persist)window.persist(true);}
+  };
+  // initial values: localStorage (the cloud overrides them after login)
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv)window.settings.apply(sv);else paint();}catch(e){paint();}
+  ['music','sfx','popups'].forEach(function(k){
+    document.getElementById('set_'+k).addEventListener('click',function(){window.settings.set(k,!cur[k]);
+      var ic=this.querySelector('.ai');ic.classList.remove('pop');void ic.offsetWidth;ic.classList.add('pop');});
+  });
+  document.getElementById('settingsBtn').addEventListener('click',function(){art.classList.remove('open');win.classList.add('open');});
+  document.getElementById('settingsClose').addEventListener('click',function(){win.classList.remove('open');});
+  document.getElementById('artifactsBtn').addEventListener('click',function(){win.classList.remove('open');});
+  var tabs=document.querySelectorAll('#setTabs .tab'),panes=document.querySelectorAll('#settingsWin .sp');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(o){o.classList.toggle('on',o===t);});
+    panes.forEach(function(p){p.style.display=(p.getAttribute('data-p')===t.getAttribute('data-p'))?'flex':'none';});
+  });});
+})();
+</script>
+<script>
+(function(){var d=document.documentElement,coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches,ua=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent),small=Math.min(screen.width,screen.height)<820;
+if((coarse||ua)&&small)d.classList.add('phone');
+document.addEventListener('contextmenu',function(e){if(d.classList.contains('phone'))e.preventDefault();});})();
 </script>
 <script type="module">
 // ======================================================================
@@ -393,7 +587,7 @@ const FIREBASE_CONFIG = {
 const configured = !FIREBASE_CONFIG.apiKey.startsWith('PASTE');
 const V = '11.0.2';
 
-const LS_C = 'diamondClicker', LS_A = 'diamondArtifacts', HINT = 'dcAuthHint';
+const LS_C = 'diamondClicker', LS_A = 'diamondArtifacts', LS_S = 'diamondSettings', HINT = 'dcAuthHint';
 const CLOUD_EVERY = 8000; // ms, max one non-urgent cloud write per this time
 
 let mode = 'guest';          // guest | pending | loading | cloud
@@ -402,23 +596,25 @@ let user = null, fb = null, dirty = false, timer = 0, lastWrite = 0, lastSig = '
 
 // ---------- state helpers ----------
 function readLocal() {
-  var c = 0, o = {}, e = null;
+  var c = 0, o = {}, e = null, st = null;
   try { var s = localStorage.getItem(LS_C); if (s !== null && !isNaN(+s)) c = +s; } catch (x) {}
   try { var v = JSON.parse(localStorage.getItem(LS_A) || 'null'); if (v) { o = v.owned || {}; e = v.equipped || null; } } catch (x) {}
-  return { count: c, owned: o, equipped: e };
+  try { st = JSON.parse(localStorage.getItem(LS_S) || 'null'); } catch (x) {}
+  return { count: c, owned: o, equipped: e, settings: st };
 }
 function writeLocal(s) {
   try {
     localStorage.setItem(LS_C, String(s.count));
     localStorage.setItem(LS_A, JSON.stringify({ owned: s.owned, equipped: s.equipped }));
+    localStorage.setItem(LS_S, JSON.stringify(s.settings || {}));
   } catch (x) {}
 }
-function clearLocal() { try { localStorage.removeItem(LS_C); localStorage.removeItem(LS_A); } catch (x) {} }
+function clearLocal() { try { localStorage.removeItem(LS_C); localStorage.removeItem(LS_A); localStorage.removeItem(LS_S); } catch (x) {} }
 function getState() {
   var a = window.artState.get();
-  return { count: window.diamonds.get(), owned: JSON.parse(JSON.stringify(a.owned)), equipped: a.equipped || null };
+  return { count: window.diamonds.get(), owned: JSON.parse(JSON.stringify(a.owned)), equipped: a.equipped || null, settings: Object.assign({}, window.settings.get()) };
 }
-function applyState(s) { window.diamonds.set(s.count || 0); window.artState.set(s.owned || {}, s.equipped || null); }
+function applyState(s) { window.diamonds.set(s.count || 0); window.artState.set(s.owned || {}, s.equipped || null); window.settings.apply(s.settings); }
 const sig = s => JSON.stringify(s);
 
 // ---------- saving (the game calls window.persist) ----------
@@ -435,7 +631,7 @@ async function flush() {
   if (sg === lastSig) return;
   lastSig = sg; lastWrite = Date.now();
   try {
-    await fb.setDoc(fb.doc(fb.db, 'users', user.uid), { count: st.count, owned: st.owned, equipped: st.equipped, updated: fb.serverTimestamp() });
+    await fb.setDoc(fb.doc(fb.db, 'users', user.uid), { count: st.count, owned: st.owned, equipped: st.equipped, settings: st.settings, updated: fb.serverTimestamp() });
   } catch (e) { lastSig = ''; console.warn('Cloud save failed', e); }
 }
 
@@ -489,11 +685,11 @@ async function onUser(u) {
         toast('Welcome back, ' + (u.displayName || '').split(' ')[0] + '!');
       } else {
         var src = (prev === 'guest') ? getState() : readLocal();   // new account -> move guest data into it
-        await fb.setDoc(ref, { count: src.count, owned: src.owned, equipped: src.equipped, updated: fb.serverTimestamp() });
+        await fb.setDoc(ref, { count: src.count, owned: src.owned, equipped: src.equipped, settings: src.settings || {}, updated: fb.serverTimestamp() });
         clearLocal(); applyState(src);
         toast('Your progress was moved to your account');
       }
-      lastSig = sig(getState()); mode = 'cloud';
+      lastSig = sig(getState()); mode = 'cloud'; if (window.SFX) SFX.login();
       try { localStorage.setItem(HINT, '1'); } catch (e) {}
     } catch (e) {
       console.warn(e); toast('Could not reach the cloud save (check Firestore rules)');
@@ -503,7 +699,7 @@ async function onUser(u) {
   } else {
     user = null; clearTimeout(timer); timer = 0;
     try { localStorage.removeItem(HINT); } catch (e) {}
-    if (prev !== 'guest') applyState(readLocal());  // logged out -> back to the localStorage data
+    if (prev !== 'guest') { applyState(readLocal()); if (window.SFX) SFX.logout(); }  // logged out -> back to the localStorage data
     mode = 'guest';
   }
   ui();
