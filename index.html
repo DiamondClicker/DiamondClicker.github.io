@@ -316,9 +316,8 @@ body.xmas .advbtn{display:flex}
 .advday .xx svg{width:10px;height:10px}
 .advday:not(.claimed):not(.today) .xx{display:flex}
 .advday>*{pointer-events:none}
-.advday.today:not(.claimed){opacity:1;cursor:pointer;animation:advpulse 1.3s ease-in-out infinite}
+.advday.today:not(.claimed){opacity:1;cursor:pointer}
 .advday.today:not(.claimed):active{transform:scale(.95)}
-@keyframes advpulse{50%{transform:scale(1.05)}}
 @media (max-width:520px){.advbtn{padding:4px 10px 4px 6px}.advbtn span{display:none}.advbtn svg{width:40px;height:40px}.topl{gap:8px}.advgrid{gap:8px;padding:10px}}
 @media (max-width:520px) and (orientation:portrait){.topl{top:calc(12px + env(safe-area-inset-top,0px))}}
 @media (orientation:landscape) and (max-height:480px){
